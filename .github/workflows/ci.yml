@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build ESM bundle
+        run: npm run build
+      - name: Validate manifest v2 & dist/entry.js
+        run: npx grove-ext validate .
+      - name: Run unit tests (if any)
+        run: npm test --if-present
+      - name: Dry-run .grovepack packaging
+        run: npx grove-ext pack . --out release/dry-run.grovepack

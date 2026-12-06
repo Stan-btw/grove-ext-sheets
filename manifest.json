@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "id": "sheets",
+  "name": "Sheets",
+  "description": "Native-feeling monochrome spreadsheet with formula engine, multi-sheet workbooks, number formatting, and CSV import/export.",
+  "version": "1.0.0",
+  "sdk_version": "^1.0.0",
+  "author": {
+    "name": "Stan",
+    "url": "https://github.com/Stan-btw"
+  },
+  "repository": "https://github.com/Stan-btw/grove-ext-sheets",
+  "category": "workspace",
+  "icon": {
+    "lucide": "Table",
+    "sfSymbol": "tablecells",
+    "emoji": "📊"
+  },
+  "runtime": "host-esm",
+  "entry": "dist/entry.js",
+  "keywords": [
+    "sheets",
+    "spreadsheet",
+    "excel",
+    "table",
+    "csv",
+    "formulas"
+  ],
+  "capabilities": [
+    "spawn_windows",
+    "dashboard_tab"
+  ],
+  "dashboard": {
+    "section": "workspace",
+    "label": "Sheets",
+    "order": 20,
+    "embedded": true,
+    "popoutWindowId": "sheets"
+  },
+  "launcher": {
+    "commands": [
+      {
+        "id": "open-sheets",
+        "title": "Sheets",
+        "subtitle": "Fast spreadsheet editor with formulas, CSV/TSV support, and formatting",
+        "keywords": [
+          "sheets",
+          "spreadsheet",
+          "excel",
+          "table",
+          "csv",
+          "formulas"
+        ],
+        "icon": {
+          "emoji": "📊"
+        },
+        "action": {
+          "type": "open_window",
+          "windowId": "sheets"
+        }
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "sheets",
+      "label": "Sheets",
+      "width": 1100,
+      "height": 740,
+      "singleInstance": true
+    }
+  ],
+  "backend": {
+    "type": "none"
+  }
+}
